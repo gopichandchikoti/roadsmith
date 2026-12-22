@@ -170,7 +170,7 @@
       ],
       "videoQuery": "how to jump start a car",
       "stopIf": "The battery is swollen or leaking, or the car dies again soon after. Many parts stores test batteries for free.",
-      "keywords": ["jump start", "flat battery", "clicking", "wont crank", "no power"]
+      "keywords": ["jump start", "flat battery", "clicking", "wont crank", "no power", "battery died", "wont start"]
     },
     {
       "id": "failing-alternator",
@@ -190,7 +190,7 @@
       ],
       "videoQuery": "alternator failing symptoms battery light",
       "stopIf": "The gauges flicker or the steering gets heavy. Pull over safely now.",
-      "keywords": ["charging", "dim lights", "red battery", "alternator", "whining"]
+      "keywords": ["charging", "dim lights", "red battery", "alternator", "whining", "stalled", "engine died", "cut out"]
     },
     {
       "id": "starter-click",
@@ -218,7 +218,7 @@
       "verdict": "fix",
       "skill": "beginner",
       "time": "30 to 60 minutes",
-      "summary": "The engine cranks but will not fire, and the fuel gauge reads empty or close to it.",
+      "summary": "The engine cranks but will not start, and the fuel gauge reads empty or close to it.",
       "tools": ["Approved fuel can holding 1 to 2 gallons (4 to 8 liters), or a fuel delivery service", "Funnel"],
       "steps": [
         "Coast fully onto the shoulder and turn on your hazard lights.",
@@ -229,7 +229,7 @@
       ],
       "videoQuery": "ran out of gas what to do",
       "stopIf": "The gauge shows fuel but the car still will not start. It may be the fuel pump; have it towed.",
-      "keywords": ["gas", "petrol", "empty tank", "ran dry", "fuel delivery"]
+      "keywords": ["gas", "petrol", "empty tank", "ran dry", "fuel delivery", "wont start", "stalled", "engine died"]
     },
     {
       "id": "wrong-fuel",
@@ -331,7 +331,7 @@
       ],
       "videoQuery": "how to check and add engine oil",
       "stopIf": "The light stays on with the oil full, or you hear knocking. Do not drive; call for a tow.",
-      "keywords": ["oil can", "low oil", "dipstick", "red light", "engine oil"]
+      "keywords": ["oil can", "low oil", "dipstick", "red light", "engine oil", "oil leak"]
     },
     {
       "id": "hybrid-ev-warning",
@@ -376,7 +376,7 @@
       ],
       "videoQuery": "engine overheating what to do roadside",
       "stopIf": "The gauge climbs again within minutes, or coolant pours out. Call for a tow.",
-      "keywords": ["hot", "steam", "temperature gauge", "boiling", "radiator"]
+      "keywords": ["hot", "steam", "temperature gauge", "boiling", "radiator", "over heating", "smoke from engine"]
     },
     {
       "id": "coolant-leak",
@@ -396,7 +396,7 @@
       ],
       "videoQuery": "find and fix coolant leak radiator hose",
       "stopIf": "A hose has split or the radiator is cracked. A temporary fix will not last.",
-      "keywords": ["antifreeze", "puddle", "sweet smell", "green liquid", "dripping"]
+      "keywords": ["antifreeze", "puddle", "sweet smell", "green liquid", "dripping", "radiator leak", "water leak"]
     },
     {
       "id": "broken-belt",
@@ -455,7 +455,7 @@
       ],
       "videoQuery": "car limp mode what to do",
       "stopIf": "It comes back at once, or the check engine light flashes. Call for a tow.",
-      "keywords": ["limp home", "reduced power", "wont accelerate", "slow", "derate"]
+      "keywords": ["limp home", "reduced power", "wont accelerate", "slow", "derate", "stuck in gear"]
     },
     {
       "id": "slipping-transmission",
@@ -475,7 +475,7 @@
       ],
       "videoQuery": "transmission slipping symptoms",
       "stopIf": "The car will not move in Drive or Reverse. Call for a tow.",
-      "keywords": ["gearbox", "revving", "harsh shift", "delayed shift", "automatic"]
+      "keywords": ["gearbox", "revving", "harsh shift", "delayed shift", "automatic", "stuck in gear", "wont shift"]
     },
     {
       "id": "brake-noise",
@@ -514,7 +514,7 @@
       ],
       "videoQuery": "spongy brake pedal causes",
       "stopIf": "Always. Brakes cannot be patched well enough to limp home.",
-      "keywords": ["spongy", "brake fluid", "pedal to the floor", "no brakes", "mushy"]
+      "keywords": ["spongy", "brake fluid", "pedal to the floor", "no brakes", "mushy", "brake failure", "brakes not working"]
     },
     {
       "id": "pulls-to-side",
@@ -744,7 +744,7 @@
       ],
       "videoQuery": "locked keys in car what to do",
       "stopIf": "Do not use a wire hanger on a modern car. It can damage airbag wiring and door electronics.",
-      "keywords": ["lockout", "keys inside", "locksmith", "locked doors", "child inside"]
+      "keywords": ["lockout", "locked out", "keys inside", "locksmith", "locked doors", "child inside", "lost key"]
     },
     {
       "id": "animal-strike",
