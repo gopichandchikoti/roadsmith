@@ -242,6 +242,9 @@ use `components`, `hooks`, `api`, `utils`; `utils` use nothing.
   `normalizeNote`, 120 characters at most). It is shown in a read-only text box and copied with the browser's clipboard API only
   when the button is pressed. It is never stored and never sent. A browser that refuses the copy says so and leaves the text
   selectable. The page reads nothing from the catalog, so it works when the catalog file cannot load.
+- **Search** (`src/utils/search.ts`): matches the start of words in a problem's name, summary and keywords. Apostrophes, British
+  "tyre", endings such as "-ing" and filler such as "my car" or "not working" do not stop a match. New phrases drivers use belong
+  in `keywords`; `tests/unit/search.test.ts` lists the ones that must work.
 - **Outbound links** (`src/utils/external-links.ts`): the only code that builds an address leaving the app. It builds two
   shapes, a YouTube results search and a Google Maps search, from fixed words and the validated vehicle text, with
   `URLSearchParams`.

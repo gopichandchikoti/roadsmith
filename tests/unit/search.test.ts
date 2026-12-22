@@ -37,3 +37,52 @@ test('a search and a category combine, and punctuation does not break the search
   assert.deepEqual(ids(searchProblems(problems, 'battery', 'weather')), [])
   assert.ok(ids(searchProblems(problems, 'flat, tire!', null)).includes('flat-tire'))
 })
+
+// What drivers type, in their own words, with a problem that must be in the results.
+const TYPED: readonly (readonly [string, string])[] = [
+  ["my car won't start", 'dead-battery'],
+  ['won\u2019t start', 'dead-battery'],
+  ['car not starting', 'dead-battery'],
+  ['battery died', 'dead-battery'],
+  ['clicking noise', 'dead-battery'],
+  ['flat tyre', 'flat-tire'],
+  ['tyre pressure', 'low-tire-pressure'],
+  ['brake failure', 'soft-brake-pedal'],
+  ['squeaky brakes', 'brake-noise'],
+  ['grinding noise', 'brake-noise'],
+  ['the engine overheated', 'engine-overheating'],
+  ['smoke from engine', 'engine-overheating'],
+  ['radiator leak', 'coolant-leak'],
+  ['leaking oil', 'oil-pressure-light'],
+  ['car stalled', 'failing-alternator'],
+  ['engine died', 'failing-alternator'],
+  ['stuck in gear', 'slipping-transmission'],
+  ['car shaking', 'highway-shake'],
+  ['headlights not working', 'bulb-out'],
+  ['wipers not working', 'wipers-dead'],
+  ['ac not working', 'ac-warm'],
+  ['lost key', 'locked-out'],
+  ['locked out', 'locked-out'],
+]
+
+for (const [typed, problem] of TYPED) {
+  test(`"${typed}" finds ${problem}`, () => {
+    assert.ok(ids(searchProblems(problems, typed, null)).includes(problem))
+  })
+}
+
+test('brakes that do not work show the dangerous problem first', () => {
+  assert.equal(ids(searchProblems(problems, 'brakes not working', null))[0], 'soft-brake-pedal')
+})
+
+test('a short whole word comes before a longer word that starts with it', () => {
+  assert.equal(ids(searchProblems(problems, 'ac', null))[0], 'ac-warm')
+})
+
+test('a word inside another word is not a match', () => {
+  assert.deepEqual(ids(searchProblems(problems, 'fire', null)), [])
+})
+
+test('words that say nothing about the problem do not match everything on their own', () => {
+  assert.ok(searchProblems(problems, 'not working', null).length < problems.length / 2)
+})
